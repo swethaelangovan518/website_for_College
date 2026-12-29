@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --midnight: #090446;
+  --deep: #05022a;
+  --royal: #071e3d;
+  --indigo: #210352;
+  --red: #eb551a;
+  --saffron: #90ed0e;
+  --coral: #c3fc35;
+  --gold: #ffd000;
+  --rose: #f08080;
+  --ice: #e6f8f9;
+  --mist: #f3fafb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #14192b;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Signature ADHI-inspired animated horizontal date/announcement ticker */
+@keyframes icece-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-icece-marquee {
+  display: flex;
+  width: max-content;
+  animation: icece-marquee 28s linear infinite;
+}
+
+.animate-icece-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle horizontal sweeping light beam for hero */
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-light-sweep {
+  animation: light-sweep 11s ease-in-out infinite;
+}
+
+@keyframes pulse-line {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scaleX(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+}
+
+.animate-pulse-line {
+  animation: pulse-line 5s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.animate-float-reverse {
+  animation: float-reverse 9s ease-in-out infinite;
+}
+
+/* Parallax textured abstract band (mirroring ADHI reference .r-fom fixed bg) */
+.contact-parallax-band {
+  background-color: #f4fbfc;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(230, 248, 249, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(255, 166, 0, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 75% 18%, rgba(34, 199, 214, 0.13) 0%, transparent 38%),
+    linear-gradient(125deg, #f8fcfd 0%, #e6f8f9 52%, #fff8f2 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 1024px) {
+  .contact-parallax-band {
+    background-attachment: scroll;
+  }
+}
+
+/* Subtle engineering blueprint grid overlay */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 4, 70, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 4, 70, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 166, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 208, 225, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Animated editorial nav link underline (coral glow, matching ADHI ref) */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #fd6b31, #ffd000);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline.active::after {
+  width: 100%;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #090446;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fd6b31;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-icece-marquee,
+  .hero-light-sweep,
+  .animate-pulse-line,
+  .animate-float-slow,
+  .animate-float-reverse {
+    animation: none !important;
+  }
+}
